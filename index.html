@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MV Systems | Finanças</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#05070d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MV Finanças">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+html,body{margin:0;height:100%;background:#05070d;color:#c9ced8;font:15px/1.5 "Segoe UI",system-ui,Arial,sans-serif}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+img{width:150px;height:150px;border-radius:50%;box-shadow:0 0 40px rgba(30,111,255,.5)}
+h1{font-size:20px;margin:18px 0 4px;color:#fff}
+p{margin:6px 0;color:#9aa3b2}
+button,a.b{background:#1e6fff;color:#fff;border:0;border-radius:12px;padding:12px 22px;font-size:15px;font-weight:600;margin:6px;text-decoration:none;display:inline-block;cursor:pointer}
+a.b.g{background:transparent;border:1px solid #232d3f;color:#c9ced8}
+.warn{color:#ff9aa5}
+</style>
+</head>
+<body>
+<img src="icon-512.png" alt="MV Systems">
+<h1>MV Systems | Finanças</h1>
+<p id="msg">Abrindo…</p>
+<div id="acoes"></div>
+<script>
+// >>> COLE AQUI o link do seu site (o que termina em /exec) <<<
+const APP_URL = 'https://script.google.com/macros/s/AKfycbx9Bsc1bQlRvqrtl4S-YYGWTvDMfzNMbJCf41JUhoknUvohIF6PHA34fsQ-8XfXaqyO/exec';
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+
+const ok = /^https:\/\/script\.google\.com\/.+\/exec/.test(APP_URL);
+const instalado = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const msg = document.getElementById('msg'), acoes = document.getElementById('acoes');
+let prompt_ = null;
+
+if (!ok) {
+  msg.className = 'warn';
+  msg.textContent = 'Falta colar o link do site (terminado em /exec) dentro do arquivo index.html.';
+} else if (instalado) {
+  location.replace(APP_URL);               // já é app: vai direto para o site
+} else {
+  msg.textContent = 'Instale como app ou abra direto.';
+  acoes.innerHTML = '<button id="inst" style="display:none">📲 Instalar app</button><a class="b g" href="' + APP_URL + '">Abrir agora</a>';
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault(); prompt_ = e;
+    const b = document.getElementById('inst'); b.style.display = 'inline-block';
+    b.onclick = () => prompt_.prompt();
+  });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent))
+    msg.textContent = 'No iPhone: toque em Compartilhar › "Adicionar à Tela de Início".';
+}
+</script>
+</body>
+</html>
